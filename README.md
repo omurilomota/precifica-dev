@@ -1,6 +1,12 @@
 # PrecificaDev
 
-Calculadora de precificação para devs e freelancers brasileiros: custo de vida + impostos (MEI/Simples/autônomo) + ferramentas + provisão + margem + senioridade → **valor/hora de piso**, **valor/hora recomendado**, **faixa de preço do projeto** (conservador/ideal/premium) e **proposta pronta para copiar**.
+Calculadora de precificação para devs e freelancers brasileiros, em três abas:
+
+1. **Precificar o site** (principal): escopo (páginas + funcionalidades) × **stack proposta** (estática → React → full-stack Next → Java Spring Boot + React) × **mercado do cliente** (cidade simples, interior SP competitivo, metrópole, remoto premium) e concorrência → piso, preço pela sua hora, **faixa de mercado** e recomendação de stack com motivo.
+2. **Mensalidade recorrente**: quanto cobrar por mês por site no ar (hospedagem/manutenção/suporte) para atingir a renda-alvo — inclui o simulador “a R$ 50/mês, quantos clientes?” e LTV por churn.
+3. **Por hora**: o motor original (custo de vida + impostos + ferramentas + provisão + margem + senioridade → valor/hora de piso/recomendado e faixa de projeto avulso), que ancora as outras abas.
+
+Multiplicadores de stack e de praça são **premissas editáveis no código** (`src/lib/pricing.ts`) para calibrar com o mercado real — não são estatísticas oficiais.
 
 Repo avulso (fora do portfólio). MVP estático, sem conta, sem banco: os números ficam no navegador do usuário.
 
@@ -35,6 +41,8 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+Decisões (12/12/2026): o preço do **site vendido** é o centro; mensalidade é a segunda aba; hora vira âncora interna/terceira aba. Contexto importa dos dois lados — onde o freelancer mora (custo/concorrência) e onde o cliente está (poder de compra) — e a stack recomendada muda com isso (estática enxuta em mercado simples; full-stack robusto em mercado arisco).
 
 ## Roadmap
 
