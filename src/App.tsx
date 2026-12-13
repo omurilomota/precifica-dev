@@ -90,7 +90,7 @@ function CampoNumero({
 }
 
 export default function App() {
-  const [aba, setAba] = useState<Aba>("site");
+  const [aba, setAba] = useState<Aba>("mensalidade");
   const [hora, setHora] = useState<PricingInputs>(carregarHora);
   const [regime, setRegime] = useState("Simples Nacional");
   const [copiado, setCopiado] = useState<string | null>(null);
@@ -215,18 +215,19 @@ export default function App() {
   return (
     <div className="wrap">
       <header>
-        <h1>PrecificaDev</h1>
+        <h1>Quanto cobrar por mês pelo site que você vende?</h1>
         <p>
-          Precifique o site que você vai vender — escopo, stack e onde o cliente está — e descubra
-          quanto cobrar de setup e de mensalidade recorrente para o negócio compensar.
+          Comece pela sua meta: quanto você quer ganhar por mês transformando site em mensalidade.
+          A calculadora mostra o preço mínimo por cliente — e, na aba do site, quanto vale o setup
+          na conversa com o cliente.
         </p>
       </header>
 
       <nav className="tabs" role="tablist" aria-label="Modos de precificação">
         {(
           [
-            ["site", "Precificar o site"],
-            ["mensalidade", "Mensalidade recorrente"],
+            ["mensalidade", "Mensalidade — sua renda"],
+            ["site", "Site para o cliente"],
             ["hora", "Por hora (avulso)"],
           ] as [Aba, string][]
         ).map(([id, rotulo]) => (
@@ -369,6 +370,11 @@ export default function App() {
       ) : null}
 
       {aba === "mensalidade" ? (
+        <>
+        <p className="guia">
+          Passo a passo: <strong>1)</strong> sua meta de renda → <strong>2)</strong> custos e clientes →
+          <strong> 3)</strong> preço por mês. Sem meta clara, qualquer preço parece errado na hora de negociar.
+        </p>
         <main className="grid" aria-label="Mensalidade recorrente">
           <section className="panel" aria-labelledby="numeros-mensalidade">
             <h2 id="numeros-mensalidade">Sua operação mensal</h2>
@@ -410,6 +416,7 @@ export default function App() {
             )}
           </section>
         </main>
+        </>
       ) : null}
 
       {aba === "hora" ? (

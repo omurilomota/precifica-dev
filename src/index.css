@@ -78,5 +78,10 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12px; line-height: 1.
 fieldset { border-radius: 0; }
 select { border-radius: 0; }
 
+.guia {
+  border-left: 3px solid var(--accent); background: #fbf3ec;
+  padding: 12px 16px; margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: #4a443a;
+}
+
 .stack-tip { border-left: 3px solid var(--accent); background: #fbf3ec; padding: 12px 14px; margin: 14px 0; font-size: 14px; }
 .stack-tip p { margin: 6px 0 0; line-height: 1.55; color: #4a443a; }
